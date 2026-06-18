@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字田 · 中文打字練習</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211d18;
+    --paper:#f4eee0;
+    --paper-edge:#e3d8bd;
+    --desk-1:#22262f;
+    --desk-2:#15171d;
+    --seal:#b4392b;
+    --seal-dark:#8d2c21;
+    --jade:#4d7568;
+    --brass:#c79a4b;
+    --grid-line:rgba(33,29,24,0.22);
+    --muted:#7a7060;
+    --shadow: 0 18px 40px -18px rgba(0,0,0,0.55), 0 4px 10px -4px rgba(0,0,0,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255,255,255,0.07), transparent 60%),
+      linear-gradient(160deg,var(--desk-1),var(--desk-2));
+    font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:32px 16px 60px;
+  }
+  .wrap{width:100%;max-width:920px;}
+  .site-header{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .site-title{
+    font-family:"Noto Serif TC",serif;
+    font-weight:900;
+    font-size:28px;
+    letter-spacing:0.08em;
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .site-title .dot{color:var(--seal);}
+  .site-tagline{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;
+    color:rgba(244,238,224,0.55);
+    letter-spacing:0.03em;
+  }
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+  /* ---------- HOME ---------- */
+  .intro{
+    font-family:"Noto Serif TC",serif;
+    font-size:17px;
+    line-height:1.9;
+    color:rgba(244,238,224,0.85);
+    max-width:640px;
+    margin:0 0 28px;
+  }
+  .intro b{color:var(--brass);font-weight:700;}
+
+  .count-bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+  }
+  .count-bar .label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;
+    color:rgba(244,238,224,0.6);
+    letter-spacing:0.04em;
+  }
+  .pill-group{display:flex;gap:8px;}
+  .pill{
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid rgba(244,238,224,0.25);
+    background:transparent;
+    color:rgba(244,238,224,0.75);
+    cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .pill:hover{border-color:rgba(244,238,224,0.5);}
+  .pill.active{
+    background:var(--brass);
+    border-color:var(--brass);
+    color:#221b0c;
+    font-weight:700;
+  }
+
+  .level-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .level-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:22px 20px 24px;
+    box-shadow:var(--shadow);
+    position:relative;
+    border:1px solid var(--paper-edge);
+  }
+  .level-card:nth-child(1){transform:rotate(-0.6deg);}
+  .level-card:nth-child(2){transform:rotate(0.3deg);}
+  .level-card:nth-child(3){transform:rotate(-0.2deg);}
+  .level-eyebrow{
+    font-family:"Noto Serif TC",serif;
+    font-size:13px;
+    color:var(--seal);
+    letter-spacing:0.18em;
+    margin-bottom:4px;
+  }
+  .level-title{
+    font-family:"Noto Serif TC",serif;
+    font-weight:700;
+    font-size:22px;
+    margin:0 0 2px;
+  }
+  .level-sub{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:14px;
+  }
+  .preview-row{display:flex;justify-content:center;margin:14px 0 16px;}
+  .level-desc{
+    font-size:13.5px;
+    line-height:1.7;
+    color:#46402f;
+    min-height:58px;
+  }
+  .level-meta{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    margin:10px 0 16px;
+    border-top:1px dashed var(--paper-edge);
+    padding-top:10px;
+  }
+  .btn{
+    font-family:"Noto Sans TC",sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    border:none;
+    border-radius:3px;
+    padding:11px 18px;
+    cursor:pointer;
+    transition:transform .12s, filter .12s;
+    letter-spacing:0.02em;
+  }
+  .btn:hover{filter:brightness(1.08);}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--seal);color:#fdf6e8;width:100%;}
+  .btn-ghost{background:transparent;border:1px solid var(--ink);color:var(--ink);}
+  .btn-paper{background:var(--ink);color:var(--paper);}
+
+  .note{
+    margin-top:30px;
+    font-size:12.5px;
+    color:rgba(244,238,224,0.5);
+    line-height:1.8;
+    border-top:1px solid rgba(244,238,224,0.12);
+    padding-top:16px;
+  }
+  .note b{color:rgba(244,238,224,0.8);}
+
+  /* ---------- PRACTICE ---------- */
+  .practice-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .back-link{
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+    color:rgba(244,238,224,0.7);
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:0;
+  }
+  .back-link:hover{color:#fff;}
+  .top-stats{
+    display:flex;
+    gap:16px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+    color:rgba(244,238,224,0.75);
+  }
+  .top-stats span b{color:var(--brass);}
+
+  .practice-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:38px 28px 32px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--paper-edge);
+    position:relative;
+    overflow:hidden;
+  }
+  .level-flag{
+    position:absolute;
+    top:0;right:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    padding:5px 12px 5px 16px;
+    border-bottom-left-radius:6px;
+  }
+  .grid-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:6px 0 22px;
+    user-select:none;
+    -webkit-user-select:none;
+    position:relative;
+  }
+  .grid-box canvas{display:block;}
+  .stamp{
+    position:absolute;
+    top:50%;left:50%;
+    width:120px;height:120px;
+    margin:-60px 0 0 -60px;
+    border:5px solid var(--seal);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--seal);
+    font-family:"Noto Serif TC",serif;
+    font-weight:900;
+    font-size:46px;
+    opacity:0;
+    transform:scale(1.5) rotate(-12deg);
+    transition:opacity .25s ease, transform .25s ease;
+    pointer-events:none;
+    background:rgba(244,238,224,0.4);
+  }
+  .stamp.show{opacity:0.92;transform:scale(1) rotate(-12deg);}
+
+  .hint-box{
+    text-align:center;
+    margin-bottom:18px;
+    min-height:26px;
+  }
+  .hint-toggle{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;
+    color:var(--jade);
+    background:none;
+    border:1px solid var(--jade);
+    border-radius:999px;
+    padding:5px 14px;
+    cursor:pointer;
+  }
+  .hint-text{
+    font-size:14px;
+    color:#46402f;
+    margin-top:10px;
+    line-height:1.7;
+  }
+  .hint-text .py{
+    font-family:"JetBrains Mono",monospace;
+    color:var(--seal-dark);
+    font-weight:600;
+  }
+
+  .answer-row{
+    display:flex;
+    gap:10px;
+    max-width:420px;
+    margin:0 auto 14px;
+  }
+  .answer-input{
+    flex:1;
+    font-size:20px;
+    font-family:"Noto Serif TC","Noto Sans TC",serif;
+    padding:11px 14px;
+    border:2px solid var(--paper-edge);
+    border-radius:3px;
+    background:#fffdf8;
+    color:var(--ink);
+    user-select:text;
+    -webkit-user-select:text;
+    text-align:center;
+  }
+  .answer-input:focus{outline:none;border-color:var(--seal);}
+  .answer-input.shake{animation:shake .35s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-7px);}
+    75%{transform:translateX(7px);}
+  }
+  .answer-row .btn-primary{width:auto;padding:11px 22px;}
+
+  .feedback{
+    text-align:center;
+    min-height:22px;
+    font-size:13.5px;
+    font-family:"JetBrains Mono",monospace;
+  }
+  .feedback.ok{color:var(--jade);}
+  .feedback.bad{color:var(--seal-dark);}
+
+  .skip-row{text-align:center;margin-top:14px;}
+  .skip-row button{
+    background:none;border:none;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;
+    color:var(--muted);
+    text-decoration:underline;
+    cursor:pointer;
+  }
+
+  /* ---------- SUMMARY ---------- */
+  .summary-card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:4px;
+    padding:36px 30px 32px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--paper-edge);
+    text-align:center;
+  }
+  .summary-header{margin-bottom:20px;}
+  .summary-eyebrow{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:0.12em;
+    color:var(--muted);
+  }
+  .summary-level{
+    font-family:"Noto Serif TC",serif;
+    font-weight:700;font-size:20px;
+    color:var(--seal-dark);
+    margin-top:2px;
+  }
+  .summary-ring{
+    width:150px;height:150px;
+    border:6px solid var(--seal);
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 14px;
+    font-family:"Noto Serif TC",serif;
+  }
+  .summary-ring .pct{font-size:36px;font-weight:900;color:var(--seal);}
+  .summary-ring .pct-label{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);margin-top:2px;}
+  .summary-remark{
+    font-family:"Noto Serif TC",serif;
+    font-size:15px;
+    color:var(--jade);
+    margin-bottom:22px;
+  }
+  .summary-stats{
+    display:flex;justify-content:center;gap:22px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;color:var(--muted);
+    margin-bottom:24px;
+    line-height:1.8;
+  }
+  .summary-stats div{min-width:78px;}
+  .summary-stats b{color:var(--ink);font-size:16px;font-family:"Noto Sans TC",sans-serif;}
+  .review-list{
+    text-align:left;
+    max-width:460px;
+    margin:0 auto 28px;
+    border-top:1px dashed var(--paper-edge);
+    padding-top:16px;
+  }
+  .review-list h4{
+    font-family:"Noto Serif TC",serif;
+    font-size:14px;margin:0 0 10px;color:var(--seal-dark);
+  }
+  .review-item{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:14px;padding:6px 0;border-bottom:1px solid #ece3cc;
+  }
+  .review-item .w{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;}
+  .review-item .p{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);}
+  .review-item .m{font-size:11.5px;color:var(--muted);flex:1;text-align:right;margin-left:10px;}
+  .summary-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .summary-actions .btn{width:auto;}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;
+    transform:translateX(-50%) translateY(10px);
+    background:var(--ink);color:var(--paper);
+    font-size:13px;
+    padding:10px 18px;
+    border-radius:4px;
+    opacity:0;
+    transition:opacity .25s, transform .25s;
+    pointer-events:none;
+    font-family:"Noto Sans TC",sans-serif;
+    z-index:50;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:760px){
+    .level-grid{grid-template-columns:1fr;}
+    .level-card{transform:none !important;}
+    .summary-stats{gap:18px;}
+  }
+  @media (max-width:480px){
+    .grid-box canvas{width:64px !important;height:64px !important;}
+    .practice-card{padding:28px 16px 24px;}
+    .answer-input{font-size:18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stamp, .answer-input.shake{transition:none;animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="site-header">
+    <div class="site-title">字田<span class="dot">．</span><span style="font-size:15px;font-weight:500;color:rgba(244,238,224,0.6);">中文打字練習</span></div>
+    <div class="site-tagline">SEE THE CHARACTER · TYPE IT YOURSELF</div>
+  </div>
+
+  <!-- ===================== HOME ===================== -->
+  <section id="screen-home" class="screen active">
+    <p class="intro">
+      畫面上看到的字<b>無法被複製或貼上</b>，請直接用你自己的注音／拼音輸入法把它打出來。
+      每打對一個字，就是一次真正的練習。選擇一個等級開始吧。
+    </p>
+
+    <div class="count-bar">
+      <span class="label">練習題數</span>
+      <div class="pill-group" id="count-pills">
+        <button class="pill" data-count="10">10 題</button>
+        <button class="pill active" data-count="15">15 題</button>
+        <button class="pill" data-count="all">全部</button>
+      </div>
+    </div>
+
+    <div class="level-grid" id="level-grid"></div>
+
+    <p class="note">
+      <b>給老師／家長的小提醒：</b>本頁的字詞畫面以圖像方式呈現（非可選取文字），並關閉了右鍵選單與輸入框貼上功能，
+      適合作為課堂或自學的中文輸入練習工具。所有內容皆為繁體中文。
+    </p>
+  </section>
+
+  <!-- ===================== PRACTICE ===================== -->
+  <section id="screen-practice" class="screen">
+    <div class="practice-top">
+      <button class="back-link" id="btn-back">← 返回選等級</button>
+      <div class="top-stats">
+        <span id="stat-progress">第 1 / 15 題</span>
+        <span>✅ <b id="stat-correct">0</b></span>
+        <span>⏭ <b id="stat-skip">0</b></span>
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="level-flag" id="practice-level-flag">初級</div>
+
+      <div class="grid-row" id="grid-row" oncontextmenu="return false;">
+        <div class="stamp" id="stamp">✔</div>
+      </div>
+
+      <div class="hint-box">
+        <button class="hint-toggle" id="btn-hint">顯示提示（拼音／意思）</button>
+        <div class="hint-text" id="hint-text" style="display:none;"></div>
+      </div>
+
+      <div class="answer-row">
+        <input type="text" id="answer-input" class="answer-input" placeholder="在這裡打字" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn btn-primary" id="btn-submit">送出</button>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+      <div class="skip-row">
+        <button id="btn-skip">跳過這個字詞 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section id="screen-summary" class="screen">
+    <div class="summary-card">
+      <div class="summary-header">
+        <div class="summary-eyebrow">成績單 RESULT</div>
+        <div class="summary-level" id="sum-level">初級</div>
+      </div>
+
+      <div class="summary-ring">
+        <div class="pct" id="sum-pct">0%</div>
+        <div class="pct-label">ACCURACY</div>
+      </div>
+      <div class="summary-remark" id="sum-remark"></div>
+
+      <div class="summary-stats">
+        <div>答對<br><b id="sum-correct">0</b></div>
+        <div>跳過／需複習<br><b id="sum-mistakes">0</b></div>
+        <div>用時<br><b id="sum-time">0:00</b></div>
+        <div>完成時間<br><b id="sum-finish">--:--</b></div>
+      </div>
+
+      <div class="review-list" id="review-list" style="display:none;">
+        <h4>需要再複習的字詞</h4>
+        <div id="review-items"></div>
+      </div>
+
+      <div class="summary-actions">
+        <button class="btn btn-paper" id="btn-retry">再練一次（同等級）</button>
+        <button class="btn btn-ghost" id="btn-home">回到首頁選等級</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- DATA ---------------- */
+  var DATA = {
+    beginner: {
+      key:"beginner", label:"初級", sub:"BEGINNER", eyebrow:"壹",
+      desc:"自我介紹、姓名、家人稱呼與數字，共30個指定字詞。",
+      words:[
+        ["你好","nǐ hǎo","打招呼 · hello"],
+        ["我","wǒ","第一人稱 · I / me"],
+        ["是","shì","表示判斷 · to be / is"],
+        ["名字","míng zi","稱呼用詞 · name"],
+        ["李大文","Lǐ Dàwén","人名 · person's name"],
+        ["陳心美","Chén Xīnměi","人名 · person's name"],
+        ["叫","jiào","稱呼動詞 · to be called / to call"],
+        ["他","tā","第三人稱 · he / him"],
+        ["什麼","shén me","疑問詞 · what"],
+        ["林東明","Lín Dōngmíng","人名 · person's name"],
+        ["王","Wáng","姓氏 · surname Wang"],
+        ["有","yǒu","表示擁有 · to have / there is"],
+        ["和","hé","連接詞 · and"],
+        ["人","rén","名詞 · person"],
+        ["媽媽","mā ma","母親 · mom"],
+        ["爸爸","bà ba","父親 · dad"],
+        ["妹妹","mèi mei","年幼的姊妹 · younger sister"],
+        ["個","gè","量詞 · general measure word"],
+        ["幾","jǐ","疑問詞 · how many"],
+        ["家","jiā","居住的地方 · home / family"],
+        ["一","yī","數字 · one"],
+        ["二","èr","數字 · two"],
+        ["三","sān","數字 · three"],
+        ["四","sì","數字 · four"],
+        ["五","wǔ","數字 · five"],
+        ["六","liù","數字 · six"],
+        ["七","qī","數字 · seven"],
+        ["八","bā","數字 · eight"],
+        ["九","jiǔ","數字 · nine"],
+        ["十","shí","數字 · ten"]
+      ]
+    },
+    intermediate: {
+      key:"intermediate", label:"中級", sub:"INTERMEDIATE", eyebrow:"貳",
+      desc:"《來！學華語》第二冊 第一課〈今天天氣很好〉、第二課〈我想給爸爸媽媽買禮物〉生詞（精選50個）。",
+      words:[
+        ["天氣","tiān qì","(N) weather"],
+        ["這裡","zhè lǐ","(Pron) here"],
+        ["真","zhēn","(Adv) really"],
+        ["舒服","shū fú","(Vs) comfortable"],
+        ["夏天","xià tiān","(N) summer"],
+        ["比","bǐ","(Prep) comparison marker, more than"],
+        ["春天","chūn tiān","(N) spring"],
+        ["秋天","qiū tiān","(N) fall, autumn"],
+        ["冷","lěng","(Vs) cold"],
+        ["熱","rè","(Vs) hot"],
+        ["冬天","dōng tiān","(N) winter"],
+        ["太","tài","(Adv) too"],
+        ["時候","shí hòu","(N) (a point/duration of) time"],
+        ["麻煩","má fán","(Vs) troublesome"],
+        ["對","duì","(Vs) right, correct"],
+        ["能","néng","(Vaux) can"],
+        ["出來","chū lái","(V) go out, come out"],
+        ["可能","kě néng","(Adv) probably"],
+        ["會","huì","(Vaux) will"],
+        ["希望","xī wàng","(V) to hope"],
+        ["晴天","qíng tiān","(N) sunny day"],
+        ["太……了","tài...le","(Phrase) too, so"],
+        ["下雪","xià xuě","(Phrase) to snow"],
+        ["下雨","xià yǔ","(Phrase) to rain"],
+        ["天氣預報","tiān qì yù bào","(Phrase) weather forecast"],
+        ["家人","jiā rén","(N) family (members)"],
+        ["回","huí","(V) to return, go back / come back"],
+        ["帽子","mào zi","(N) hat"],
+        ["件","jiàn","(M) measure word for clothes"],
+        ["衣服","yī fú","(N) clothes, clothing"],
+        ["盒","hé","(M) measure word, a box of"],
+        ["巧克力","qiǎo kè lì","(N) chocolate"],
+        ["網路","wǎng lù","(N) internet"],
+        ["商店","shāng diàn","(N) store, shop"],
+        ["東西","dōng xi","(N) goods, things, stuff"],
+        ["比較","bǐ jiào","(Adv) more, comparatively"],
+        ["方便","fāng biàn","(Vs) convenient"],
+        ["又","yòu","(Adv) both...and"],
+        ["便宜","pián yí","(Vs) inexpensive"],
+        ["因為","yīn wèi","(Conj) because"],
+        ["所以","suǒ yǐ","(Conj) therefore, so"],
+        ["百貨公司","bǎi huò gōng sī","(N) department store"],
+        ["背包","bēi bāo","(N) backpack"],
+        ["旅行","lǚ xíng","(V) to travel"],
+        ["有用","yǒu yòng","(Vs) useful"],
+        ["太陽眼鏡","tài yáng yǎn jìng","(N) sunglasses"],
+        ["上網","shàng wǎng","(Phrase) to go online"],
+        ["逛街","guàng jiē","(Phrase) to go shopping"],
+        ["有空","yǒu kòng","(Phrase) to have time, be free"],
+        ["出門","chū mén","(Phrase) to go out, leave the house"]
+      ]
+    },
+    advanced: {
+      key:"advanced", label:"中高級", sub:"UPPER-INTERMEDIATE", eyebrow:"叄",
+      desc:"《來！學華語》第三冊 第一課〈歡迎新同學〉、第二課〈海邊的風景很漂亮〉生詞（精選50個）。",
+      words:[
+        ["同學","tóng xué","(N) classmate"],
+        ["大家","dà jiā","(N) everyone"],
+        ["學期","xué qí","(N) academic term"],
+        ["第","dì","(Det) ordinal prefix"],
+        ["度假","dù jià","(V) vacation"],
+        ["加班","jiā bān","(V) work overtime"],
+        ["好","hǎo","(Adv) really, quite"],
+        ["辛苦","xīn kǔ","(Vs) arduous, toilsome"],
+        ["啊","a","(Ptc) exclamatory particle"],
+        ["教室","jiào shì","(N) classroom"],
+        ["事","shì","(N) something (an event or matter)"],
+        ["就","jiù","(Adv) indeed, in fact"],
+        ["以前","yǐ qián","(N) before, previously"],
+        ["換","huàn","(V) change, switch"],
+        ["東部","dōng bù","(N) east (part of a territory)"],
+        ["繼續","jì xù","(V/Adv) continue"],
+        ["平安","píng ān","(Vs) safe, at peace"],
+        ["貿易","mào yì","(N) trade (nation to nation)"],
+        ["興趣","xìng qù","(N) interest, hobby"],
+        ["收集","shōu jí","(V) collect"],
+        ["鳥","niǎo","(N) bird"],
+        ["貓","māo","(N) cat"],
+        ["照片","zhào piàn","(N) photograph"],
+        ["敲門","qiāo mén","(Phrase) knock on a door"],
+        ["照相","zhào xiàng","(Phrase) photography"],
+        ["海邊","hǎi biān","(N) seashore, beach"],
+        ["風景","fēng jǐng","(N) scenery"],
+        ["次","cì","(M) time(s)"],
+        ["輕鬆","qīng sōng","(Vs) relaxing"],
+        ["坐","zuò","(V) take, ride"],
+        ["船","chuán","(N) boat"],
+        ["潛水","qián shuǐ","(V) to dive"],
+        ["各","gè","(Det) each, every"],
+        ["種","zhǒng","(M) kind"],
+        ["容易","róng yì","(Vs) easy"],
+        ["教練","jiào liàn","(N) coach, instructor"],
+        ["到處","dào chù","(N) everywhere"],
+        ["晒","shài","(V) sunbathe"],
+        ["旅館","lǚ guǎn","(N) hotel"],
+        ["美","měi","(Vs) beautiful"],
+        ["一邊","yì biān","(Adv) on the one hand...on the other"],
+        ["天上","tiān shàng","(N) in the sky"],
+        ["星星","xīng xing","(N) stars"],
+        ["心情","xīn qíng","(N) mood, frame of mind"],
+        ["怎麼","zěn me","(Adv) how"],
+        ["搭","dā","(V) take, ride"],
+        ["飛機","fēi jī","(N) airplane"],
+        ["租","zū","(V) rent"],
+        ["決定","jué dìng","(V) decide"],
+        ["有一天","yǒu yì tiān","(Phrase) one day"]
+      ]
+    }
+  };
+
+  var LEVEL_ORDER = ["beginner","intermediate","advanced"];
+
+  /* ---------------- HELPERS ---------------- */
+  function qs(sel,root){ return (root||document).querySelector(sel); }
+  function qsa(sel,root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function showScreen(id){
+    qsa(".screen").forEach(function(s){ s.classList.remove("active"); });
+    qs("#"+id).classList.add("active");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function showToast(msg){
+    var t = qs("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+
+  /* ---------------- CANVAS GRID DRAWING ---------------- */
+  function drawGridChar(canvas, ch, size){
+    var ratio = 2; // internal scale for crispness
+    canvas.width = size*ratio;
+    canvas.height = size*ratio;
+    canvas.style.width = size+"px";
+    canvas.style.height = size+"px";
+    var ctx = canvas.getContext("2d");
+    var s = size*ratio;
+    ctx.clearRect(0,0,s,s);
+
+    // paper-ish base
+    ctx.fillStyle = "#fbf6e9";
+    ctx.fillRect(0,0,s,s);
+
+    ctx.strokeStyle = "rgba(33,29,24,0.22)";
+    ctx.lineWidth = 1.5*ratio;
+    ctx.strokeRect(1, 1, s-2, s-2);
+
+    // dashed diagonals (mi-zi-ge style)
+    ctx.save();
+    ctx.setLineDash([4*ratio,4*ratio]);
+    ctx.strokeStyle = "rgba(33,29,24,0.16)";
+    ctx.lineWidth = 1*ratio;
+    ctx.beginPath();
+    ctx.moveTo(0,0); ctx.lineTo(s,s);
+    ctx.moveTo(s,0); ctx.lineTo(0,s);
+    ctx.stroke();
+    ctx.restore();
+
+    // solid cross
+    ctx.save();
+    ctx.strokeStyle = "rgba(33,29,24,0.2)";
+    ctx.lineWidth = 1*ratio;
+    ctx.beginPath();
+    ctx.moveTo(s/2,0); ctx.lineTo(s/2,s);
+    ctx.moveTo(0,s/2); ctx.lineTo(s,s/2);
+    ctx.stroke();
+    ctx.restore();
+
+    if(ch){
+      ctx.font = (s*0.62)+'px "Noto Serif TC", serif';
+      ctx.fillStyle = "#211d18";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ch, s/2, s/2 + s*0.03);
+    }
+
+    canvas.setAttribute("draggable","false");
+    canvas.oncontextmenu = function(){ return false; };
+  }
+
+  /* ---------------- HOME SCREEN BUILD ---------------- */
+  var selectedCount = 15; // default; "all" represented as -1
+
+  function buildHome(){
+    var grid = qs("#level-grid");
+    grid.innerHTML = "";
+    LEVEL_ORDER.forEach(function(key){
+      var lvl = DATA[key];
+      var card = document.createElement("div");
+      card.className = "level-card";
+      card.innerHTML =
+        '<div class="level-eyebrow">'+lvl.eyebrow+'</div>'+
+        '<div class="level-title">'+lvl.label+'</div>'+
+        '<div class="level-sub">'+lvl.sub+'</div>'+
+        '<div class="preview-row"></div>'+
+        '<div class="level-desc">'+lvl.desc+'</div>'+
+        '<div class="level-meta">共 '+lvl.words.length+' 個字詞</div>'+
+        '<button class="btn btn-primary" data-start="'+key+'">開始練習</button>';
+      grid.appendChild(card);
+
+      var previewWrap = qs(".preview-row", card);
+      var c = document.createElement("canvas");
+      previewWrap.appendChild(c);
+      drawGridChar(c, lvl.words[0][0].charAt(0), 64);
+    });
+
+    qsa("[data-start]", grid).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        startLevel(btn.getAttribute("data-start"));
+      });
+    });
+  }
+
+  qsa("#count-pills .pill").forEach(function(p){
+    p.addEventListener("click", function(){
+      qsa("#count-pills .pill").forEach(function(x){ x.classList.remove("active"); });
+      p.classList.add("active");
+      var c = p.getAttribute("data-count");
+      selectedCount = (c === "all") ? -1 : parseInt(c,10);
+    });
+  });
+
+  /* ---------------- PRACTICE STATE ---------------- */
+  var state = {
+    levelKey:null,
+    list:[],
+    idx:0,
+    correct:0,
+    skipped:0,
+    mistakes:[],
+    wrongOnThis:0,
+    startTime:0
+  };
+
+  function startLevel(key){
+    var lvl = DATA[key];
+    var pool = shuffle(lvl.words);
+    var count = (selectedCount === -1) ? pool.length : Math.min(selectedCount, pool.length);
+    state.levelKey = key;
+    state.list = pool.slice(0, count);
+    state.idx = 0;
+    state.correct = 0;
+    state.skipped = 0;
+    state.mistakes = [];
+    state.wrongOnThis = 0;
+    state.startTime = Date.now();
+
+    qs("#practice-level-flag").textContent = lvl.label;
+    showScreen("screen-practice");
+    renderQuestion();
+  }
+
+  function currentWord(){ return state.list[state.idx]; }
+
+  function renderQuestion(){
+    var w = currentWord();
+    if(!w){ return finishLevel(); }
+
+    qs("#stat-progress").textContent = "第 "+(state.idx+1)+" / "+state.list.length+" 題";
+    qs("#stat-correct").textContent = state.correct;
+    qs("#stat-skip").textContent = state.skipped;
+
+    var row = qs("#grid-row");
+    row.innerHTML = '<div class="stamp" id="stamp">✔</div>';
+    var chars = w[0].split("");
+    var boxSize = window.innerWidth <= 480 ? 64 : 92;
+    chars.forEach(function(ch){
+      var box = document.createElement("div");
+      box.className = "grid-box";
+      var c = document.createElement("canvas");
+      box.appendChild(c);
+      row.appendChild(box);
+      drawGridChar(c, ch, boxSize);
+    });
+
+    qs("#hint-text").style.display = "none";
+    qs("#hint-text").innerHTML = '<span class="py">'+w[1]+'</span> ・ '+w[2];
+    qs("#btn-hint").textContent = "顯示提示（拼音／意思）";
+
+    var input = qs("#answer-input");
+    input.value = "";
+    input.classList.remove("shake");
+    input.disabled = false;
+    input.focus();
+
+    qs("#feedback").textContent = "";
+    qs("#feedback").className = "feedback";
+    state.wrongOnThis = 0;
+  }
+
+  function checkAnswer(){
+    var w = currentWord();
+    if(!w) return;
+    var input = qs("#answer-input");
+    var val = input.value.trim();
+    if(val === ""){ return; }
+
+    if(val === w[0]){
+      onCorrect();
+    } else {
+      onWrong();
+    }
+  }
+
+  function onCorrect(){
+    state.correct++;
+    qs("#stamp").classList.add("show");
+    var fb = qs("#feedback");
+    fb.textContent = "正確！";
+    fb.className = "feedback ok";
+    qs("#answer-input").disabled = true;
+    setTimeout(function(){
+      state.idx++;
+      renderQuestion();
+    }, 800);
+  }
+
+  function onWrong(){
+    var input = qs("#answer-input");
+    input.classList.remove("shake");
+    // restart animation
+    void input.offsetWidth;
+    input.classList.add("shake");
+
+    state.wrongOnThis++;
+    if(state.wrongOnThis === 1){
+      var w = currentWord();
+      state.mistakes.push(w);
+    }
+
+    var fb = qs("#feedback");
+    fb.className = "feedback bad";
+    if(state.wrongOnThis >= 2){
+      fb.textContent = "再檢查一下，可以點上方「顯示提示」看拼音";
+    } else {
+      fb.textContent = "不太對，再試一次";
+    }
+  }
+
+  function skipQuestion(){
+    var w = currentWord();
+    if(!w) return;
+    if(state.wrongOnThis === 0){
+      state.mistakes.push(w);
+    }
+    state.skipped++;
+    state.idx++;
+    renderQuestion();
+  }
+
+  function pad2(n){ return (n<10?"0":"")+n; }
+
+  function gradeRemark(pct){
+    if(pct >= 90) return "太棒了，幾乎全部打對！";
+    if(pct >= 75) return "很好，再練幾次就更熟悉了。";
+    if(pct >= 50) return "不錯，繼續加油！";
+    return "再多練習幾次，會越打越快。";
+  }
+
+  function finishLevel(){
+    var total = state.list.length;
+    var pct = total ? Math.round((state.correct/total)*100) : 0;
+    var elapsed = Math.round((Date.now()-state.startTime)/1000);
+    var mm = Math.floor(elapsed/60), ss = elapsed%60;
+    var now = new Date();
+
+    qs("#sum-level").textContent = DATA[state.levelKey].label;
+    qs("#sum-pct").textContent = pct+"%";
+    qs("#sum-remark").textContent = gradeRemark(pct);
+    qs("#sum-correct").textContent = state.correct+" / "+total;
+    qs("#sum-mistakes").textContent = state.mistakes.length;
+    qs("#sum-time").textContent = mm+":"+(ss<10?"0":"")+ss;
+    qs("#sum-finish").textContent = pad2(now.getHours())+":"+pad2(now.getMinutes());
+
+    var reviewWrap = qs("#review-list");
+    var items = qs("#review-items");
+    items.innerHTML = "";
+    if(state.mistakes.length){
+      reviewWrap.style.display = "block";
+      state.mistakes.forEach(function(w){
+        var row = document.createElement("div");
+        row.className = "review-item";
+        row.innerHTML =
+          '<span class="w">'+w[0]+'</span>'+
+          '<span class="p">'+w[1]+'</span>'+
+          '<span class="m">'+w[2]+'</span>';
+        items.appendChild(row);
+      });
+    } else {
+      reviewWrap.style.display = "none";
+    }
+
+    showScreen("screen-summary");
+  }
+
+  /* ---------------- EVENTS ---------------- */
+  qs("#btn-submit").addEventListener("click", checkAnswer);
+  qs("#answer-input").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); checkAnswer(); }
+  });
+  qs("#answer-input").addEventListener("paste", function(e){
+    e.preventDefault();
+    showToast("請直接用輸入法打字，這裡不能貼上喔！");
+  });
+
+  qs("#btn-hint").addEventListener("click", function(){
+    var hintText = qs("#hint-text");
+    var visible = hintText.style.display !== "none";
+    hintText.style.display = visible ? "none" : "block";
+    qs("#btn-hint").textContent = visible ? "顯示提示（拼音／意思）" : "隱藏提示";
+  });
+
+  qs("#btn-skip").addEventListener("click", skipQuestion);
+  qs("#btn-back").addEventListener("click", function(){ showScreen("screen-home"); });
+  qs("#btn-home").addEventListener("click", function(){ showScreen("screen-home"); });
+  qs("#btn-retry").addEventListener("click", function(){ startLevel(state.levelKey); });
+
+  qs("#grid-row").addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  document.addEventListener("copy", function(e){
+    if(e.target && e.target.closest && e.target.closest("#grid-row")){
+      e.preventDefault();
+    }
+  });
+
+  /* ---------------- INIT ---------------- */
+  buildHome();
+})();
+</script>
+</body>
+</html>
